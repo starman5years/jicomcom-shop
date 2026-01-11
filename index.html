@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물닥터 스토어</title>
+    <style>
+        /* [디자인] 앱과 동일한 Blue & Clean 스타일 적용 */
+        :root {
+            --primary-color: #3182F6;
+            --bg-color: #F2F4F6;
+            --text-main: #191F28;
+            --text-sub: #8B95A1;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+        }
+
+        /* 헤더 (상단 바) */
+        header {
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* 메인 컨텐츠 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #3182F6, #2980B9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(49, 130, 246, 0.3);
+        }
+
+        .hero-banner h1 { margin: 0 0 10px 0; }
+        .hero-banner p { margin: 0; opacity: 0.9; }
+
+        /* 상품 그리드 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        /* 상품 카드 */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border: 1px solid #E5E8EB;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            background-color: #E8F3FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-buy:hover {
+            background-color: #1c6cdb;
+        }
+
+        /* 모바일 대응 */
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">식물닥터 스토어</a>
+        <div class="cart-icon">🛒</div>
+    </header>
+
+    <div class="container">
+        <div class="hero-banner">
+            <h1>식물 처방전이 도착했나요?</h1>
+            <p>진단 결과에 딱 맞는 영양제와 약품을 구매하세요.</p>
+        </div>
+
+        <h2 style="margin-bottom: 15px;">추천 상품</h2>
+        
+        <div class="product-grid" id="product-list">
+            <!-- 자바스크립트로 상품이 여기에 채워집니다 -->
+        </div>
+    </div>
+
+    <script>
+        // 상품 데이터 (나중에 이 부분만 수정하면 상품이 바뀝니다)
+        const products = [
+            { name: "종합 식물 영양제", price: "12,000", icon: "🧪" },
+            { name: "천연 살충제 (진딧물용)", price: "8,500", icon: "🐛" },
+            { name: "유기농 배양토 (5L)", price: "6,000", icon: "🌱" },
+            { name: "식물 성장 LED 조명", price: "25,000", icon: "💡" },
+            { name: "탄저병 예방 살균제", price: "15,000", icon: "💊" },
+            { name: "자동 급수 화분", price: "18,000", icon: "🪴" },
+            { name: "뿌리 발근 촉진제", price: "9,900", icon: "💧" },
+            { name: "원예용 가위 세트", price: "13,500", icon: "✂️" }
+        ];
+
+        const productList = document.getElementById('product-list');
+
+        // 상품 카드를 생성해서 화면에 붙이는 함수
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-img">${product.icon}</div>
+                <div class="product-info">
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-price">${product.price}원</div>
+                    <button class="btn-buy" onclick="buyItem('${product.name}')">구매하기</button>
+                </div>
+            `;
+            productList.appendChild(card);
+        });
+
+        // 구매 버튼 클릭 시 동작
+        function buyItem(name) {
+            alert(`'${name}' 상품을 장바구니에 담았습니다.\n(데모 사이트입니다. 실제 결제는 되지 않습니다.)`);
+        }
+    </script>
+
+</body>
+</html>
